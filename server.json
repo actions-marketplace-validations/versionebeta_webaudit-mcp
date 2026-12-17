@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.versionebeta/webaudit-mcp",
+  "title": "WebAudit MCP",
+  "description": "Local-first website quality audits via MCP stdio, with SEO and accessibility checks.",
+  "repository": {
+    "url": "https://github.com/versionebeta/webaudit-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "webaudit-mcp",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}

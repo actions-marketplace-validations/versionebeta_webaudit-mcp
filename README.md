@@ -68,6 +68,10 @@ qualityGate:
 
 Pass `--config examples/webaudit.config.yml` with the target URL. Profiles are quick, ci, full and agentic. Full includes two Lighthouse runs. Use `--baseline report.json` with a compatible retained report to compare runs.
 
+## Package distribution
+
+The npm package can be built with `pnpm package:npm`. See [release instructions](docs/RELEASING.md) for verification and MCP Registry publication.
+
 ## Development
 
 ```sh

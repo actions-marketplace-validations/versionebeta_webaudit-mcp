@@ -6,3 +6,5 @@ webaudit-results/
 *.tgz
 .env*
 !*.example
+
+.release/
