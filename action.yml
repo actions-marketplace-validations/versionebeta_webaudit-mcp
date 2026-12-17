@@ -1,0 +1,62 @@
+name: WebAudit MCP
+description: Run the local WebAudit engine against an authorized preview
+inputs:
+  url:
+    description: Target HTTP(S) URL
+    required: true
+  profile:
+    description: Audit profile
+    default: ci
+  max-pages:
+    description: Maximum pages
+    default: "1"
+  output-dir:
+    description: Relative results directory
+    default: webaudit-results
+  allow-local:
+    description: Explicitly authorize a loopback target
+    default: "false"
+  install-browser:
+    description: Install matching Playwright Chromium
+    default: "true"
+outputs:
+  status:
+    description: CLI exit status
+    value: ${{ steps.audit.outputs.status }}
+  report-path:
+    description: HTML report path
+    value: ${{ steps.audit.outputs.report-path }}
+  json-path:
+    description: JSON report path
+    value: ${{ steps.audit.outputs.json-path }}
+  summary-path:
+    description: Markdown summary path
+    value: ${{ steps.audit.outputs.summary-path }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+      with:
+        node-version: "24"
+    - name: Build WebAudit
+      shell: bash
+      run: |
+        cd "$GITHUB_ACTION_PATH"
+        npx --yes pnpm@11.25.0 install --frozen-lockfile
+        npx --yes pnpm@11.25.0 build
+    - name: Install Chromium
+      if: inputs.install-browser == 'true'
+      shell: bash
+      run: |
+        cd "$GITHUB_ACTION_PATH"
+        npx --yes pnpm@11.25.0 --filter @webaudit-mcp/core exec playwright install --with-deps chromium
+    - name: Run audit
+      id: audit
+      shell: bash
+      env:
+        WA_URL: ${{ inputs.url }}
+        WA_PROFILE: ${{ inputs.profile }}
+        WA_PAGES: ${{ inputs.max-pages }}
+        WA_OUT: ${{ inputs.output-dir }}
+        WA_LOCAL: ${{ inputs.allow-local }}
+      run: node "$GITHUB_ACTION_PATH/integrations/github-action/run.mjs"

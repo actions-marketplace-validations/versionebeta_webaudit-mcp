@@ -1,0 +1,21 @@
+{
+  "name": "@webaudit-mcp/cli",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "webaudit": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@webaudit-mcp/core": "workspace:*",
+    "playwright": "1.66.0",
+    "yaml": "2.9.1"
+  }
+}

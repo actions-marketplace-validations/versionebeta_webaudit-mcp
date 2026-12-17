@@ -1,0 +1,9 @@
+version: 1
+profile: ci
+maxPages: 10
+maxDepth: 3
+device: desktop
+qualityGate:
+  failOn: high
+  minimumCoverage: 0.9
+  requiredModules: [seo, accessibility, functional]

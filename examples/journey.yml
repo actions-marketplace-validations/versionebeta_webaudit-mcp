@@ -1,0 +1,18 @@
+# Proposed declarative safe fixture journey. No real submission.
+version: 1
+id: hotel-booking-demo
+scope: http://localhost:4173
+steps:
+  - action: navigate
+    path: /booking-demo
+  - action: assertVisible
+    role: heading
+    name: Book a room
+  - action: assertVisible
+    role: textbox
+    name: Arrival date
+  - action: assertVisible
+    role: button
+    name: Check availability
+  - action: stop
+    reason: No actual reservation or submission permitted
