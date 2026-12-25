@@ -20,7 +20,7 @@
     "package:npm": "pnpm build && node scripts/package-npm.mjs"
   },
   "devDependencies": {
-    "@modelcontextprotocol/sdk": "1.32.2",
+    "@modelcontextprotocol/sdk": "1.32.3",
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "5.1.2",
     "eslint": "^10.17.0",
